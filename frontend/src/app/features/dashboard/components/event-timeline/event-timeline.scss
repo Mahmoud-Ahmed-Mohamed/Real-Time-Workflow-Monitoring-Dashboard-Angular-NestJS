@@ -1,0 +1,27 @@
+.timeline-container {
+    height: 100%;
+}
+
+.timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+h2 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.event-filters {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.chart-container {
+    height: 400px;
+    width: 100%;
+}

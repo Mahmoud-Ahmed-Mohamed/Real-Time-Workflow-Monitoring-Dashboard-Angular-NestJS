@@ -1,0 +1,74 @@
+.health-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.health-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.health-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+mat-card-content {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.card-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-icon mat-icon {
+    font-size: 32px;
+    width: 32px;
+    height: 32px;
+    color: white;
+}
+
+.workflows {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.cycle-time {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.sla {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.sla.low-compliance {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+.anomalies {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+.anomalies.has-anomalies {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+}
+
+.card-data h3 {
+    margin: 0;
+    font-size: 0.875rem;
+    color: #666;
+    font-weight: 500;
+}
+
+.metric {
+    margin: 0.5rem 0 0 0;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #333;
+}

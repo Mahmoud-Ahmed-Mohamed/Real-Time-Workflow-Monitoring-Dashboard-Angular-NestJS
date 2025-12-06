@@ -1,0 +1,11 @@
+<div class="volume-chart-container">
+    <div class="chart-header">
+        <h2>Workflow Volume</h2>
+        <mat-button-toggle-group [value]="timeRange" (change)="onTimeRangeChange($event.value)">
+            <mat-button-toggle value="6h">6h</mat-button-toggle>
+            <mat-button-toggle value="12h">12h</mat-button-toggle>
+            <mat-button-toggle value="24h">24h</mat-button-toggle>
+        </mat-button-toggle-group>
+    </div>
+    <div #chartContainer class="chart-container"></div>
+</div>

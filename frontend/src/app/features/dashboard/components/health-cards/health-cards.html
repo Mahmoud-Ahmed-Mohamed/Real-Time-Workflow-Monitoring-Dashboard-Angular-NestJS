@@ -1,0 +1,49 @@
+<div class="health-cards-grid">
+    <mat-card class="health-card">
+        <mat-card-content>
+            <div class="card-icon workflows">
+                <mat-icon>assessment</mat-icon>
+            </div>
+            <div class="card-data">
+                <h3>Total Workflows Today</h3>
+                <p class="metric">{{ stats?.totalWorkflowsToday || 0 }}</p>
+            </div>
+        </mat-card-content>
+    </mat-card>
+
+    <mat-card class="health-card">
+        <mat-card-content>
+            <div class="card-icon cycle-time">
+                <mat-icon>schedule</mat-icon>
+            </div>
+            <div class="card-data">
+                <h3>Average Cycle Time</h3>
+                <p class="metric">{{ stats?.averageCycleTime || 0 }} min</p>
+            </div>
+        </mat-card-content>
+    </mat-card>
+
+    <mat-card class="health-card">
+        <mat-card-content>
+            <div class="card-icon sla" [class.low-compliance]="(stats?.slaCompliance || 0) < 90">
+                <mat-icon>{{ (stats?.slaCompliance || 0) >= 90 ? 'check_circle' : 'warning' }}</mat-icon>
+            </div>
+            <div class="card-data">
+                <h3>SLA Compliance</h3>
+                <p class="metric">{{ stats?.slaCompliance || 0 }}%</p>
+            </div>
+        </mat-card-content>
+    </mat-card>
+
+    <mat-card class="health-card">
+        <mat-card-content>
+            <div class="card-icon anomalies" [class.has-anomalies]="(stats?.activeAnomaliesCount || 0) > 0">
+                <mat-icon>error_outline</mat-icon>
+            </div>
+            <div class="card-data">
+                <h3>Active Anomalies</h3>
+                <p class="metric">{{ stats?.activeAnomaliesCount || 0 }}</p>
+            </div>
+        </mat-card-content>
+    </mat-card>
+</div>

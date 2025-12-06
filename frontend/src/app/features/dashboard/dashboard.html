@@ -1,0 +1,56 @@
+<div class="dashboard-container" [class.dark-mode]="isDarkMode">
+      <!-- Header -->
+      <header class="dashboard-header">
+        <h1>Workflow Analytics Dashboard</h1>
+        <div class="header-actions">
+          <button mat-icon-button (click)="toggleDarkMode()" matTooltip="Toggle Dark Mode">
+            <mat-icon>{{ isDarkMode ? 'light_mode' : 'dark_mode' }}</mat-icon>
+          </button>
+          <button mat-icon-button (click)="togglePause()" matTooltip="{{ store.isPaused() ? 'Resume' : 'Pause' }} Updates">
+            <mat-icon>{{ store.isPaused() ? 'play_arrow' : 'pause' }}</mat-icon>
+          </button>
+          <button mat-icon-button (click)="refresh()" matTooltip="Refresh Data">
+            <mat-icon>refresh</mat-icon>
+          </button>
+        </div>
+      </header>
+
+      <!-- Loading State -->
+      <div *ngIf="store.loading()" class="loading-container">
+        <div class="skeleton-loader"></div>
+      </div>
+
+      <!-- Main Content -->
+      <div *ngIf="!store.loading()" class="dashboard-content">
+        <!-- Health Cards Row -->
+        <section class="health-cards-section">
+          <app-health-cards [stats]="store.overview()"></app-health-cards>
+        </section>
+
+        <!-- Charts Row -->
+        <div class="charts-row">
+          <!-- Event Timeline -->
+          <section class="chart-section timeline-section">
+            <app-event-timeline 
+              [events]="store.filteredEvents()"
+              [filters]="store.selectedFilters()"
+              (filterToggle)="onFilterToggle($event)">
+            </app-event-timeline>
+          </section>
+
+          <!-- Volume Chart -->
+          <section class="chart-section volume-section">
+            <app-volume-chart 
+              [events]="store.events()"
+              [timeRange]="store.timeRange()"
+              (timeRangeChange)="onTimeRangeChange($event)">
+            </app-volume-chart>
+          </section>
+        </div>
+
+        <!-- Anomaly Heatmap -->
+        <section class="heatmap-section">
+          <app-anomaly-heatmap [anomalies]="store.anomalies()"></app-anomaly-heatmap>
+        </section>
+      </div>
+    </div>

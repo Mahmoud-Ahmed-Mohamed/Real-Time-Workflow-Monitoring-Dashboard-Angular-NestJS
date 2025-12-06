@@ -1,0 +1,12 @@
+<div class="timeline-container">
+    <div class="timeline-header">
+        <h2>Real-Time Event Timeline</h2>
+        <mat-chip-listbox class="event-filters" multiple>
+            <mat-chip-option *ngFor="let filter of filterOptions" [selected]="filters.includes(filter.value)"
+                (click)="toggleFilter(filter.value)" [style.background]="filter.color">
+                {{ filter.label }}
+            </mat-chip-option>
+        </mat-chip-listbox>
+    </div>
+    <div #chartContainer class="chart-container"></div>
+</div>
