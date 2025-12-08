@@ -22,8 +22,6 @@ export class EventTimeline implements OnChanges, AfterViewInit {
     { label: 'Completed', value: 'completed', color: '#4caf50' },
     { label: 'Pending', value: 'pending', color: '#ff9800' },
     { label: 'Anomaly', value: 'anomaly', color: '#f44336' },
-    { label: 'SLA Breach', value: 'sla_breach', color: '#e91e63' },
-    { label: 'Delayed', value: 'delayed', color: '#9c27b0' },
   ];
 
   ngAfterViewInit() {
@@ -68,7 +66,7 @@ export class EventTimeline implements OnChanges, AfterViewInit {
       },
       yAxis: {
         type: 'category',
-        data: ['completed', 'pending', 'anomaly', 'sla_breach', 'delayed']
+        data: ['completed', 'pending', 'anomaly']
       },
       series: [{
         type: 'scatter',
@@ -86,9 +84,7 @@ export class EventTimeline implements OnChanges, AfterViewInit {
     const colorMap: Record<string, string> = {
       completed: '#4caf50',
       pending: '#ff9800',
-      anomaly: '#f44336',
-      sla_breach: '#e91e63',
-      delayed: '#9c27b0'
+      anomaly: '#f44336'
     };
     return colorMap[type] || '#999';
   }

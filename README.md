@@ -512,17 +512,17 @@ socket.on('overview', (stats) => {
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
----
+<!-- ---
 
 ## 📝 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details. -->
 
 ---
 
 ## 👥 Authors
 
-- **Your Name** - [GitHub](https://github.com/yourusername)
+- **Mahmoud Ahmed** - [GitHub](https://github.com/Mahmoud-Ahmed-Mohamed)
 
 ---
 
@@ -537,20 +537,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 📞 Support
 
-- Documentation: [Wiki](https://github.com/yourusername/workflow-dashboard/wiki)
-- Issues: [GitHub Issues](https://github.com/yourusername/workflow-dashboard/issues)
-- Email: your.email@example.com
-
----
-
-## 🗺️ Roadmap
-
-- [ ] Add user authentication
-- [ ] Implement data persistence (PostgreSQL)
-- [ ] Add custom dashboard layouts
-- [ ] Mobile app (React Native)
-- [ ] Real-time collaboration features
-- [ ] Advanced analytics & ML insights
+- Email: Mahmoud0amm@gmail.com
 
 ---
 
